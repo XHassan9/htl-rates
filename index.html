@@ -25,6 +25,14 @@ input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:1
 textarea{min-height:84px;resize:vertical}.opt{font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut)}
 .qbtn{border:0;cursor:pointer;font-size:16px;margin-top:16px}.qbtn:disabled{opacity:.6;cursor:wait}
 .qmsg{margin-top:12px;font-weight:700;border-radius:10px;padding:12px 14px;display:none}.qmsg.ok{display:block;background:#e6f8f5;color:#065f55}.qmsg.err{display:block;background:#fdecec;color:#8a1c1c}
+.nda{max-height:240px;overflow:auto;border:1.5px solid #d9d4e6;border-radius:10px;padding:12px 14px;background:#faf9fd;font-size:13px;color:#3b3550}
+.nda p{margin:0 0 9px}.nda h3{margin:0 0 6px;font-size:13px;letter-spacing:.08em;color:var(--p)}
+.step{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--p);margin:16px 0 4px}.step i{font-style:normal;background:var(--t);color:#fff;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:14px;text-transform:none;letter-spacing:0;font-weight:600;color:var(--ink)}.chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--tt)}
+.drop{border:2px dashed #cfc8e2;border-radius:12px;padding:18px;text-align:center;background:#faf9fd;color:var(--mut);font-size:14px}.drop.locked{opacity:.5}
+.drop input{margin-top:8px;font-size:14px}.flist{list-style:none;padding:0;margin:10px 0 0;font-size:13px}.flist li{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:5px 2px}
+.bar{height:8px;border-radius:6px;background:#eee;margin-top:12px;overflow:hidden;display:none}.bar span{display:block;height:100%;width:0;background:var(--t);transition:width .2s}
+.lock{font-size:12px;color:var(--mut);margin-top:8px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .seg{display:flex;gap:8px}.seg button{flex:1;padding:10px;border:1.5px solid #d9d4e6;background:#fff;border-radius:9px;font-weight:600;cursor:pointer}
 .seg button.on{background:var(--p);color:#fff;border-color:var(--p)}
@@ -113,7 +121,47 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 0 40px}
 <div class="hp" aria-hidden="true"><label>Website</label><input type="text" id="qHp" tabindex="-1" autocomplete="off"></div>
 <button type="submit" class="btn qbtn" id="qBtn">Send my numbers</button>
 <div class="qmsg" id="qMsg" role="status" aria-live="polite"></div>
-<div class="hint" style="margin-top:10px">Prefer to send a full shipping file (PLD) or invoices? Use <b>Send my shipping data</b> at the bottom of this page.</div>
+<div class="hint" style="margin-top:10px">Prefer to send a full shipping file (PLD) or invoices? Use <a href="#upload"><b>Send your shipping data securely</b></a> just below.</div>
+</form></div>
+
+<div class="card" id="upload"><h2>Send your shipping data securely</h2>
+<div class="hint">Sign HTL's mutual NDA, then upload your carrier invoices, statements or a PLD export. HTL rates every package against this card and sends you the side-by-side, free. Your files stay private: only HTL's team can open them.</div>
+<form id="uForm" novalidate>
+<div class="step"><i>1</i> Read and accept the Mutual NDA</div>
+<div class="nda" id="ndaBox" tabindex="0" aria-label="Mutual Non-Disclosure Agreement">
+<h3>MUTUAL NON-DISCLOSURE AGREEMENT · <span style="font-weight:400">Version HTL-MNDA-2026-12</span></h3>
+<p><b>I. The Parties.</b> This Mutual Non-Disclosure Agreement (the "Agreement") is effective on the date it is accepted electronically below (the "Effective Date") and is between <span class="ndaCo">your company</span> ("Party A") and The Hassan Group LLC, doing business as Hassan Transportation &amp; Logistics, with its principal office at 401 S Graham Street, Charlotte, NC 28202 ("Party B" or "HTL").</p>
+<p><b>II. Confidential Information.</b> "Confidential Information" means all proprietary information of a Party that is not generally known to the public or in the trade, in any form, that is marked or identified as confidential or that a reasonable person would understand to be confidential. It includes shipment data, package level detail (PLD) files, carrier invoices and statements, rates, pricing, client lists, business processes, technical data, trade secrets, know-how, plans, software, data, analyses, models, strategies and projections.</p>
+<p><b>III. Non-Disclosure.</b> Each Party shall (a) hold the other Party's Confidential Information in the strictest confidence; (b) use it only to evaluate and pursue a business relationship between the Parties; (c) take all reasonable steps to protect it from disclosure; (d) not disclose that Confidential Information has been made available or that discussions are taking place; and (e) not disclose it to anyone unless and until it becomes public other than through a breach of this Agreement. Either Party may disclose the existence of the relationship and Confidential Information to its affiliates, partners and professional advisors (such as attorneys and accountants) who need to know and are bound by confidentiality obligations at least as protective as these. HTL may share Party A's shipment data with HTL's carrier and logistics partners solely to price, evaluate and set up services for Party A, provided those partners are bound by confidentiality obligations at least as protective as these. Pricing, rate cards and other commercial Confidential Information shall not be disclosed under this paragraph without the disclosing Party's written consent.</p>
+<p><b>IV. Exceptions.</b> This Agreement does not restrict information that (a) was public when disclosed; (b) later became public through no fault of the receiving Party; (c) the receiving Party already held free of any duty of confidence; (d) was independently developed without reference to the other Party's information; (e) must be disclosed under a valid court or government order or as otherwise required by law; or (f) the disclosing Party approves for release in writing.</p>
+<p><b>V. Use and Disclosure.</b> Each Party shall use Confidential Information only as directed and not for its own purposes or anyone else's, and shall share it within its organization and with its professional advisors only on a need-to-know basis, telling each such person that the information is confidential.</p>
+<p><b>VI. Notice of Required Disclosure.</b> If a Party is legally required to disclose Confidential Information, it shall, where legally permitted, promptly notify the other Party, consult on steps to resist or narrow the requirement and assist in seeking a protective order, without being required to break any law.</p>
+<p><b>VII. Term.</b> This Agreement remains in effect for three (3) years after the date of the last disclosure of Confidential Information under it; for any trade secret, the obligations continue for as long as it remains a trade secret under applicable law.</p>
+<p><b>VIII. Return of Confidential Information.</b> On request, or when evaluations end, each Party shall promptly return or delete the other Party's Confidential Information, except copies it must keep by law, regulation or bona fide record-keeping policy and copies in routine backups, all of which remain subject to this Agreement.</p>
+<p><b>IX. Notice.</b> Notices must be in writing and delivered personally, by first-class or overnight mail, or by email: to Party A at the email address given when accepting this Agreement, and to HTL at Xander@hassantranspo.com or 401 S Graham Street, Charlotte, NC 28202.</p>
+<p><b>X. Remedies.</b> Each Party agrees a breach could cause irreparable harm, and the injured Party may seek damages, equitable relief and all other remedies available at law.</p>
+<p><b>XI. Ownership; No License; No Obligation.</b> Each Party keeps all rights in its own Confidential Information and in what it develops independently. Nothing in this Agreement grants a license or any other right, other than the limited right to use Confidential Information for the purpose in Section III(b). Neither Party is obligated to enter into any further agreement or transaction.</p>
+<p><b>XII. General.</b> This Agreement is the entire agreement on its subject and may be changed only in a writing signed by both Parties. It may not be assigned without the other Party's prior written consent and binds each Party's successors and permitted assigns. If any provision is unenforceable, the rest remains in effect. This Agreement is governed by the laws of the State of North Carolina. Each Party represents that it has authority to enter into it. It may be executed and accepted electronically and in counterparts.</p>
+<p><b>Party B:</b> The Hassan Group LLC d/b/a Hassan Transportation &amp; Logistics, by Xander Hassan, President &amp; CEO. HTL is bound when you accept below.</p>
+</div>
+<div class="grid"><div>
+<label>Company <span class="opt">(Party A)</span></label><input type="text" id="uCo" maxlength="120" autocomplete="organization">
+<label>Your full name <span class="opt">(your electronic signature)</span></label><input type="text" id="uName" maxlength="120" autocomplete="name">
+</div><div>
+<label>Title <span class="opt">(optional)</span></label><input type="text" id="uTitle" maxlength="120" autocomplete="organization-title">
+<label>Work email</label><input type="email" id="uEmail" maxlength="254" autocomplete="email">
+</div></div>
+<label class="chk"><input type="checkbox" id="uAgree"> <span>I have read this Mutual NDA and accept it on behalf of my company, and I am authorized to do so. Typing my name above is my signature.</span></label>
+<div class="step"><i>2</i> Upload your files</div>
+<div class="drop locked" id="uDrop">CSV, Excel or PDF · up to 5 files · 25 MB each<br><input type="file" id="uFiles" multiple accept=".csv,.tsv,.txt,.xlsx,.xls,.pdf" disabled>
+<ul class="flist" id="uList"></ul></div>
+<div class="lock" id="uLock">Accept the NDA in step 1 to unlock uploads.</div>
+<label>Anything we should know <span class="opt">(optional)</span></label><textarea id="uNotes" maxlength="1000" placeholder="Which carrier these are from, date range, peak season..."></textarea>
+<div class="hp" aria-hidden="true"><label>Website</label><input type="text" id="uHp" tabindex="-1" autocomplete="off"></div>
+<button type="submit" class="btn qbtn" id="uBtn" disabled>Sign NDA &amp; send files</button>
+<div class="bar" id="uBar"><span></span></div>
+<div class="qmsg" id="uMsg" role="status" aria-live="polite"></div>
+<div class="hint" style="margin-top:10px">Best file: a package level detail (PLD) export or the last 3 months of carrier invoices. ShipStation, Shippo, Shopify and carrier portals all export one.</div>
 </form></div>
 
 <div class="card"><h2>Full rate tables</h2>
@@ -148,7 +196,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 0 40px}
 </div>
 <div style="margin-top:14px"><a class="btn" id="cQuote" href="https://hassantranspo.net/quote" style="background:var(--p);color:#fff">Get a quote on any of these</a></div></div>
 <div class="cta"><div><h2 style="color:#fff">See what this card saves you</h2><div style="opacity:.9">Send your last 3 months of shipping data. HTL runs a free package analysis and claim recovery review and shows your savings, line by line.</div></div>
-<div><a class="btn" id="cPld" href="https://hassantranspo.net/quote">Send my shipping data</a><a class="btn alt" id="cBook" href="https://hassantranspo.net/book">Book a call</a></div></div>
+<div><a class="btn" id="cPld" href="#upload">Send my shipping data</a><a class="btn alt" id="cBook" href="https://hassantranspo.net/book">Book a call</a></div></div>
 <footer>Xander Hassan · President &amp; CEO · 610-731-3506<br>Hassan Transportation &amp; Logistics · 401 S Graham Street, Charlotte, NC 28202 · hassantranspo.net</footer>
 </div>
 <script>
@@ -221,4 +269,42 @@ $("qForm").onsubmit=async e=>{e.preventDefault();
   qmsg("err",j.message||"Something went wrong. Please try again, or call 610-731-3506.")}
  catch(err){qmsg("err","We could not send that. Please try again, or call 610-731-3506.")}
  b.disabled=false;b.textContent="Send my numbers"};
+
+/* NDA + shipping file upload: multipart (no custom headers, so no CORS preflight) to the Dial Hub,
+   which records the NDA acceptance, stores files privately and alerts Xander. */
+const UPLOAD_API="https://htl-cold-call-portal.lovable.app/api/public/rate-card-upload";
+const UMAX=5,UFILE=25*1024*1024,UTOTAL=60*1024*1024,UEXT=["csv","tsv","txt","xlsx","xls","pdf"];
+if(COMPANY)$("uCo").value=COMPANY;
+function syncCo(){const c=$("uCo").value.trim()||"your company";document.querySelectorAll(".ndaCo").forEach(e=>e.textContent=c)}
+syncCo();$("uCo").addEventListener("input",syncCo);
+const kb=n=>n<1048576?Math.max(1,Math.round(n/1024))+" KB":(n/1048576).toFixed(1)+" MB";
+function umsg(cls,t){const m=$("uMsg");m.className="qmsg "+cls;m.textContent=t}
+function uReady(){const v=id=>$(id).value.trim();return $("uAgree").checked&&v("uCo")&&v("uName").length>=2&&/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("uEmail"))}
+function fileProblem(fs){if(!fs.length)return"Please choose at least one file.";if(fs.length>UMAX)return"Please send at most 5 files at a time.";let t=0;
+ for(const f of fs){const e=(f.name.split(".").pop()||"").toLowerCase();if(!f.name.includes(".")||!UEXT.includes(e))return f.name+": please send a CSV, Excel (.xlsx or .xls) or PDF file.";
+  if(!f.size)return f.name+" is empty.";if(f.size>UFILE)return f.name+" is over 25 MB. Please split it or email it to us.";t+=f.size}
+ return t>UTOTAL?"These files are over 60 MB together. Please send them in two batches.":null}
+function uGate(){const ok=uReady();$("uFiles").disabled=!ok;$("uDrop").classList.toggle("locked",!ok);$("uLock").style.display=ok?"none":"block";
+ $("uBtn").disabled=!ok||!$("uFiles").files.length}
+["uAgree","uCo","uName","uEmail"].forEach(id=>{$(id).addEventListener("input",uGate);$(id).addEventListener("change",uGate)});
+$("uFiles").addEventListener("change",()=>{const fs=[...$("uFiles").files];$("uList").innerHTML="";
+ fs.forEach(f=>{const li=document.createElement("li");const a=document.createElement("span");a.textContent=f.name;const b=document.createElement("span");b.textContent=kb(f.size);li.append(a,b);$("uList").appendChild(li)});
+ const p=fs.length?fileProblem(fs):null;if(p)umsg("err",p);else $("uMsg").className="qmsg";uGate()});
+$("uForm").onsubmit=e=>{e.preventDefault();if(!uReady()){umsg("err","Please accept the NDA and add your company, full name and work email.");return}
+ const fs=[...$("uFiles").files],p=fileProblem(fs);if(p){umsg("err",p);return}
+ const fd=new FormData(),v=id=>$(id).value.trim();
+ [["lead_id",hasLead?LEAD:""],["company",v("uCo")],["signer_name",v("uName")],["signer_title",v("uTitle")],["email",v("uEmail")],["nda_accept","yes"],["nda_version","HTL-MNDA-2026-12"],
+  ["notes",v("uNotes")],["website",v("uHp")],["elapsed_ms",String(Date.now()-t0)],["user_agent",navigator.userAgent.slice(0,160)]].forEach(([k,x])=>fd.append(k,x));
+ fs.forEach(f=>fd.append("files",f,f.name));
+ const b=$("uBtn"),bar=$("uBar");b.disabled=true;b.textContent="Sending...";bar.style.display="block";bar.firstChild.style.width="0";$("uMsg").className="qmsg";
+ const x=new XMLHttpRequest();x.open("POST",UPLOAD_API);
+ x.upload.onprogress=ev=>{if(ev.lengthComputable)bar.firstChild.style.width=Math.round(ev.loaded/ev.total*100)+"%"};
+ const fail=t=>{umsg("err",t);b.disabled=false;b.textContent="Sign NDA & send files";bar.style.display="none"};
+ x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(err){}
+  if(x.status>=200&&x.status<300&&j.ok){bar.firstChild.style.width="100%";umsg("ok","Got it. Your NDA is signed and HTL has your files. Xander will send your side-by-side comparison.");b.textContent="Sent";
+   ["uFiles","uAgree","uName","uTitle","uEmail","uCo","uNotes"].forEach(id=>$(id).disabled=true);return}
+  fail(j.message||"Something went wrong. Please try again, or call 610-731-3506.")};
+ x.onerror=()=>fail("We could not send that. Please try again, or call 610-731-3506.");
+ x.send(fd)};
+uGate();
 </script></body></html>
