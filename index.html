@@ -36,6 +36,12 @@ tr:nth-child(even) td{background:#faf9fd}
 .cta{background:var(--p);color:#fff;border-radius:14px;padding:24px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .btn{display:inline-block;background:var(--t);color:#06322d;font-weight:800;padding:13px 20px;border-radius:10px;text-decoration:none;margin:4px 6px 4px 0}
 .btn.alt{background:transparent;color:#fff;border:1.5px solid #fff}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.how div{background:var(--bg);border-radius:12px;padding:16px;border-top:4px solid var(--t)}
+.how b{display:block;color:var(--p);font-size:16px;margin-bottom:4px}.how p{margin:0;font-size:14px;color:#3b3550}
+.proof{display:flex;gap:24px;flex-wrap:wrap;margin-top:14px;font-size:14px}.proof b{color:var(--tt);font-size:22px;display:block}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.svc div{border:1.5px solid #e4e0ee;border-radius:12px;padding:14px}
+.svc b{display:block;color:var(--p);margin-bottom:3px}.svc span{font-size:13px;color:var(--mut)}
+@media(max-width:720px){.how{grid-template-columns:1fr}.svc{grid-template-columns:1fr 1fr}}
 footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 0 40px}
 @media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.grid,.fees{grid-template-columns:1fr}h1{font-size:30px}}
 </style></head><body>
@@ -53,6 +59,14 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 0 40px}
 <div class="stat"><b>9 zones</b><span>Up to 2,600 miles</span></div>
 </div>
 
+<div class="card"><h2>How HTL gets you these rates</h2>
+<div class="hint">HTL is a non-asset 4PL. We don't own trucks, so we're never pushing you onto our own network. We work for your shipping costs.</div>
+<div class="how">
+<div><b>A mix of carrier partners</b><p>We work with national and regional parcel carriers and integration partners. We match your packages to the partner that prices best for your weights and zones.</p></div>
+<div><b>Pooled, committed volume</b><p>Our partners price us on the combined volume we bring them. That buying power is what removes the residential fee and holds base rates down.</p></div>
+<div><b>Your carriers stay</b><p>Nothing gets ripped out. We renegotiate the rates behind the carriers you already use, and only add our mix where it's cheaper.</p></div>
+</div>
+<div class="proof"><div><b>98%</b>on-time delivery</div><div><b>2.5 days</b>average transit</div><div><b>Every invoice</b>audited for misbilling, with claim recovery handled for you</div></div></div>
 <div class="card"><h2>Estimate your monthly parcel cost</h2>
 <div class="hint">Move the sliders to match your shipping. Rates are base rates before fuel and applicable fees.</div>
 <div class="grid"><div>
@@ -88,6 +102,19 @@ footer{color:var(--mut);font-size:12px;text-align:center;padding:10px 0 40px}
 <div class="fees" style="margin-top:10px"><div class="fee"><span>Weight limit</span><b>50 lb</b></div><div class="fee"><span>Delivery attempts</span><b>3, then return</b></div><div class="fee"><span>Payment terms</span><b>Net 7 to start</b></div></div>
 <div class="hint" style="margin-top:10px">Rates are subject to final program terms and confirmation of origins and volumes. All rates in USD.</div></div>
 
+<div class="card"><h2>One partner for the rest of your supply chain</h2>
+<div class="hint">Parcel is usually where we start. HTL also handles what moves before and after the label.</div>
+<div class="svc">
+<div><b>LTL</b><span>Pallets to retailers, wholesale and your warehouses</span></div>
+<div><b>Full truckload</b><span>Dry van, flatbed and specialized freight</span></div>
+<div><b>Warehousing &amp; fulfillment</b><span>Space on both coasts, with a built-in billing audit</span></div>
+<div><b>Cold storage &amp; reefer</b><span>Temperature-controlled freight and storage</span></div>
+<div><b>Drayage</b><span>Container moves from port to your door</span></div>
+<div><b>Final mile</b><span>Threshold, white glove and large items</span></div>
+<div><b>Freight audit</b><span>Misbilled shipments flagged, claims recovered</span></div>
+<div><b>Shipping tech</b><span>Tracking portals and dashboards for your team</span></div>
+</div>
+<div style="margin-top:14px"><a class="btn" id="cQuote" href="https://hassantranspo.net/quote" style="background:var(--p);color:#fff">Get a quote on any of these</a></div></div>
 <div class="cta"><div><h2 style="color:#fff">See what this card saves you</h2><div style="opacity:.9">Send your last 3 months of shipping data. HTL runs a free package analysis and claim recovery review and shows your savings, line by line.</div></div>
 <div><a class="btn" id="cPld" href="https://hassantranspo.net/quote">Send my shipping data</a><a class="btn alt" id="cBook" href="https://hassantranspo.net/book">Book a call</a></div></div>
 <footer>Xander Hassan · President &amp; CEO · 610-731-3506<br>Hassan Transportation &amp; Logistics · 401 S Graham Street, Charlotte, NC 28202 · hassantranspo.net</footer>
@@ -99,7 +126,7 @@ const ENDPOINT="https://yivfsoynazjowgmkqtgr.supabase.co";
 const KEY="sb_publishable_3gWITgajp0Q2R8McQ0eSEQ_d3-JQONp";
 const q=new URLSearchParams(location.search);
 const LEAD=q.get("l")||"";
-const COMPANY=q.get("c")||"";
+const COMPANY=(q.get("c")||"").slice(0,80);
 document.getElementById("coName").textContent=COMPANY||"your brand";
 if(!COMPANY){document.getElementById("prepLbl").style.display="none";document.getElementById("coName").style.display="none"}
 const sid=Math.random().toString(36).slice(2,10),t0=Date.now();let sent={};
@@ -114,7 +141,7 @@ let human=false;function h(){if(human)return;human=true;setTimeout(()=>{if(docum
 addEventListener("pagehide",()=>{if(human)track("leave")});
 const MIX={reg:[.15,.25,.3,.2,.1,0,0,0,0],nat:[.05,.1,.15,.15,.2,.15,.1,.07,.03],far:[0,0,.05,.1,.15,.2,.25,.15,.1]};
 let svc="drop";const $=id=>document.getElementById(id);
-const wt=$("wt");[1,2,3,5,8,10,15,20,25,30,40,50].forEach(w=>{const o=document.createElement("option");o.value=w;o.textContent=w+" lb";if(w==5)o.selected=true;wt.appendChild(o)});
+const wt=$("wt");[0.5,1,2,3,5,8,10,15,20,25,30,40,50].forEach(w=>{const o=document.createElement("option");o.value=w;o.textContent=w<1?"Under 1 lb":w+" lb";if(w==5)o.selected=true;wt.appendChild(o)});
 const fmt=n=>"$"+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}),fm0=n=>"$"+Math.round(n).toLocaleString();
 function calc(){const v=+$("volR").value;$("vol").textContent=v.toLocaleString();
  const row=RATES[svc][String(+wt.value)],m=MIX[$("mix").value];let per=0;row.forEach((r,i)=>per+=r*m[i]);
@@ -131,6 +158,6 @@ let tsvc="drop";function tbl(){const T=$("tbl"),mi=["0–50","51–150","151–3
  Object.keys(RATES[tsvc]).map(Number).sort((a,b)=>a-b).forEach(w=>{h+="<tr><td>"+(w<1?"Under 1 lb":w+" lb")+"</td>"+RATES[tsvc][String(w)].map(r=>"<td>"+fmt(r)+"</td>").join("")+"</tr>"});T.innerHTML=h}
 function setT(s){tsvc=s;$("tDrop").classList.toggle("on",s=="drop");$("tPick").classList.toggle("on",s=="pick");tbl();once("table_view",{t:s})}
 $("tDrop").onclick=()=>setT("drop");$("tPick").onclick=()=>setT("pick");
-$("cPld").onclick=()=>track("cta_pld");$("cBook").onclick=()=>track("cta_book");
+$("cPld").onclick=()=>track("cta_pld");$("cBook").onclick=()=>track("cta_book");$("cQuote").onclick=()=>track("cta_quote");
 calc();tbl();
 </script></body></html>
