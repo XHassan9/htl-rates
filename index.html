@@ -149,9 +149,11 @@ function calc(){const v=+$("volR").value;$("vol").textContent=v.toLocaleString()
  const cur=parseFloat($("cur").value);$("saveBox").innerHTML="";
  if(cur>per){const s=(cur-per)*v;$("saveBox").innerHTML='<div class="save">Potential savings: '+fm0(s)+'/month · '+fm0(s*12)+'/year vs. your current '+fmt(cur)+' average</div>'}
  else if(cur>0){$("saveBox").innerHTML='<div class="save">Your current average is already below this estimate. Send your data and HTL will check where its carrier mix can still beat it.</div>'}}
+let ciT=null,ciLast="";function logInputs(){clearTimeout(ciT);ciT=setTimeout(()=>{const d=JSON.stringify({svc,parcels_mo:+$("volR").value,wt_lb:+wt.value,mix:$("mix").value,cur_cost:parseFloat($("cur").value)||null,htl_per_pkg:$("perPkg").textContent});if(d!==ciLast){ciLast=d;track("calc_inputs",{t:d})}},3000)}
+document.addEventListener("input",e=>{if(e.target.closest&&e.target.closest("#volR,#wt,#mix,#cur"))logInputs()});document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest("#volR,#wt,#mix,#cur"))logInputs()});
 $("volR").oninput=()=>{calc();once("calc_used")};wt.onchange=()=>{calc();once("calc_used")};$("mix").onchange=()=>{calc();once("calc_used")};
 $("cur").oninput=()=>{calc();once("calc_used")};
-function setSvc(s){svc=s;$("sDrop").classList.toggle("on",s=="drop");$("sPick").classList.toggle("on",s=="pick");calc();once("calc_used")}
+function setSvc(s){svc=s;logInputs();$("sDrop").classList.toggle("on",s=="drop");$("sPick").classList.toggle("on",s=="pick");calc();once("calc_used")}
 $("sDrop").onclick=()=>setSvc("drop");$("sPick").onclick=()=>setSvc("pick");
 let tsvc="drop";function tbl(){const T=$("tbl"),mi=["0–50","51–150","151–300","301–600","601–1,000","1,001–1,400","1,401–1,800","1,801–2,200","2,201–2,600"];
  let h="<tr><th>Weight</th>"+mi.map((z,i)=>"<th>Zone "+(i+1)+"<br><span style='font-weight:400;opacity:.8'>"+z+" mi</span></th>").join("")+"</tr>";
